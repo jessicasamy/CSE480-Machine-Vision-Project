@@ -1,0 +1,11 @@
+{
+  "package": "mrmr-selection",
+  "version": "0.2.8",
+  "function": "mrmr.mrmr_classif",
+  "signature": "(X, y, K, relevance='f', redundancy='c', denominator='mean', cat_features=None, cat_encoding='leave_one_out', only_same_domain=False, return_scores=False, n_jobs=-1, show_progress=True)",
+  "default_relevance": "f",
+  "default_redundancy": "c",
+  "default_denominator": "mean",
+  "combination_mode": "ratio (relevance / mean_redundancy, FCQ)",
+  "docstring_excerpt": "MRMR feature selection for a classification task\nParameters\n----------\nX: pandas.DataFrame\n    A DataFrame containing all the features.\ny: pandas.Series\n    A Series containing the (categorical) target variable.\nK: int\n    Number of features to select.\nfeatures: list of str (optional, default=None)\n    List of numeric column names. If not specified, all numeric columns (integer and float) are used.\nrelevance: str or callable\n    Relevance method.\n    If string, name of method, supported: \"f\" (f-statistic), \"ks\" (kolmogorov-smirnov), \"rf\" (random forest).\n    If callable, it should take \"X\" and \"y\" as input and return a pandas.Series containing a (non-negative)\n    score of relevance for each feature.\nredundancy: str or callable\n    Redundancy method.\n    If string, name of method, supported: \"c\" (Pearson correlation).\n    If callable, it should take \"X\", \"target_column\" and \"features\" as input and return a pandas.Series\n    containing a score of redundancy for each feature.\ndenominator: str or callable (optional, default='mean')\n    Synthesis function to apply to the denominator of MRMR score.\n    If string, name of method. Supported: 'max', 'mean'.\n    If callable, it should take an iterable as input and return a scalar."
+}

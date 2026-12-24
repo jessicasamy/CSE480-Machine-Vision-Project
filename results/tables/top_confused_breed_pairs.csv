@@ -1,0 +1,41 @@
+model,true_breed,predicted_breed,count,true_class_total,error_rate_pct
+handcrafted_all,Ragdoll,Birman,28,100,28.0
+handcrafted_all,Siamese,Birman,21,100,21.0
+handcrafted_all,Saint Bernard,German Shorthaired,16,100,16.0
+handcrafted_all,Samoyed,Ragdoll,14,100,14.0
+handcrafted_all,Siamese,Ragdoll,14,100,14.0
+handcrafted_all,Abyssinian,Bombay,14,98,14.29
+handcrafted_all,Pug,Saint Bernard,14,100,14.0
+handcrafted_all,English Cocker Spaniel,English Setter,14,100,14.0
+handcrafted_all,Saint Bernard,Basset Hound,13,100,13.0
+handcrafted_all,German Shorthaired,English Setter,13,100,13.0
+backbone,Ragdoll,Birman,26,100,26.0
+backbone,Abyssinian,Bengal,25,98,25.51
+backbone,Bengal,Egyptian Mau,24,100,24.0
+backbone,American Pit Bull Terrier,Staffordshire Bull Terrier,23,100,23.0
+backbone,Russian Blue,Bombay,19,100,19.0
+backbone,British Shorthair,Russian Blue,18,100,18.0
+backbone,British Shorthair,Bombay,14,100,14.0
+backbone,American Pit Bull Terrier,American Bulldog,12,100,12.0
+backbone,Staffordshire Bull Terrier,American Pit Bull Terrier,12,89,13.48
+backbone,Maine Coon,Bengal,9,100,9.0
+ALL,American Pit Bull Terrier,Staffordshire Bull Terrier,28,100,28.0
+ALL,Ragdoll,Birman,24,100,24.0
+ALL,Bengal,Egyptian Mau,20,100,20.0
+ALL,Siamese,Birman,20,100,20.0
+ALL,Abyssinian,Bengal,18,98,18.37
+ALL,Russian Blue,Bombay,18,100,18.0
+ALL,British Shorthair,Bombay,17,100,17.0
+ALL,British Shorthair,Russian Blue,16,100,16.0
+ALL,Egyptian Mau,Bengal,15,97,15.46
+ALL,Abyssinian,Bombay,13,98,13.27
+mRMR k=100,Bengal,Egyptian Mau,42,100,42.0
+mRMR k=100,Ragdoll,Birman,28,100,28.0
+mRMR k=100,Abyssinian,Bengal,22,98,22.45
+mRMR k=100,Staffordshire Bull Terrier,American Pit Bull Terrier,20,89,22.47
+mRMR k=100,British Shorthair,Russian Blue,19,100,19.0
+mRMR k=100,Russian Blue,Bombay,16,100,16.0
+mRMR k=100,American Pit Bull Terrier,Staffordshire Bull Terrier,14,100,14.0
+mRMR k=100,Birman,Siamese,12,100,12.0
+mRMR k=100,British Shorthair,Bombay,12,100,12.0
+mRMR k=100,Maine Coon,Persian,11,100,11.0

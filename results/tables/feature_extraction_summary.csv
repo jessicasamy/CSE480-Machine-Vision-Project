@@ -1,0 +1,10 @@
+feature_set,feature_count,total_mb_all_splits,extraction_ms_per_image
+colour,90,2.52,16.6559
+lbp,170,4.77,0.9215
+glcm,40,1.12,1.3849
+hog,1764,49.45,1.4165
+pooled_hog,144,4.04,1.3973
+handcrafted_all,444,12.45,20.3596
+backbone,768,21.53,4.0558
+bovw,100,2.8,28.0768
+ALL,1312,36.78,52.4922

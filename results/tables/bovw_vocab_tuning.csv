@@ -1,0 +1,4 @@
+vocab_size,train_pool_descriptors,kmeans_fit_sec,encode_ms_per_image,val_1nn_euclidean_acc,val_1nn_euclidean_acc_pct,val_1nn_euclidean_f1,val_1nn_cosine_acc_pct
+100,568174,9.343,0.4955,0.06793,6.79,0.06418,10.05
+200,568174,14.452,0.7497,0.05978,5.98,0.05311,9.24
+500,568174,32.487,2.4887,0.05842,5.84,0.05311,11.01

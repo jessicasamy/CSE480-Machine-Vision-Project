@@ -1,0 +1,28 @@
+{
+  "in_colab": true,
+  "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python_version": "3.13.18",
+  "cpu": "x86_64",
+  "cores_physical": 1,
+  "cores_logical": 2,
+  "ram_gb": 12.67,
+  "cuda_available": true,
+  "gpu_name": "Tesla T4",
+  "gpu_vram_gb": 14.56,
+  "libraries": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "scikit-image": "0.25.2",
+    "opencv-python": "5.1.0.95",
+    "Pillow": "13.0.0",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "timm": "1.0.32",
+    "mrmr-selection": "0.2.8",
+    "segmentation-models-pytorch": "0.6.0",
+    "torchmetrics": "1.9.0",
+    "pycocotools": "2.0.11"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "20": {
+    "selection_time_sec": 16.6964,
+    "method_counts": {"handcrafted": 0, "backbone": 20, "bovw": 0},
+    "subfamily_counts": {"colour": 0, "lbp": 0, "glcm": 0, "pooled_hog": 0, "backbone": 20, "bovw": 0},
+    "top_selected_features": [
+      {"rank": 1, "index": 569, "name": "backbone_swin_tiny_d125", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 2, "index": 787, "name": "backbone_swin_tiny_d343", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 3, "index": 773, "name": "backbone_swin_tiny_d329", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 4, "index": 1107, "name": "backbone_swin_tiny_d663", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 5, "index": 812, "name": "backbone_swin_tiny_d368", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 6, "index": 763, "name": "backbone_swin_tiny_d319", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 7, "index": 728, "name": "backbone_swin_tiny_d284", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 8, "index": 711, "name": "backbone_swin_tiny_d267", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 9, "index": 837, "name": "backbone_swin_tiny_d393", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 10, "index": 941, "name": "backbone_swin_tiny_d497", "method": "backbone", "subfamily": "backbone"}
+    ]
+  },
+  "50": {
+    "selection_time_sec": 29.2543,
+    "method_counts": {"handcrafted": 0, "backbone": 50, "bovw": 0},
+    "subfamily_counts": {"colour": 0, "lbp": 0, "glcm": 0, "pooled_hog": 0, "backbone": 50, "bovw": 0},
+    "top_selected_features": [
+      {"rank": 1, "index": 569, "name": "backbone_swin_tiny_d125", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 2, "index": 787, "name": "backbone_swin_tiny_d343", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 3, "index": 773, "name": "backbone_swin_tiny_d329", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 4, "index": 1107, "name": "backbone_swin_tiny_d663", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 5, "index": 812, "name": "backbone_swin_tiny_d368", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 6, "index": 763, "name": "backbone_swin_tiny_d319", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 7, "index": 728, "name": "backbone_swin_tiny_d284", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 8, "index": 711, "name": "backbone_swin_tiny_d267", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 9, "index": 837, "name": "backbone_swin_tiny_d393", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 10, "index": 941, "name": "backbone_swin_tiny_d497", "method": "backbone", "subfamily": "backbone"}
+    ]
+  },
+  "100": {
+    "selection_time_sec": 50.4515,
+    "method_counts": {"handcrafted": 0, "backbone": 100, "bovw": 0},
+    "subfamily_counts": {"colour": 0, "lbp": 0, "glcm": 0, "pooled_hog": 0, "backbone": 100, "bovw": 0},
+    "top_selected_features": [
+      {"rank": 1, "index": 569, "name": "backbone_swin_tiny_d125", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 2, "index": 787, "name": "backbone_swin_tiny_d343", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 3, "index": 773, "name": "backbone_swin_tiny_d329", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 4, "index": 1107, "name": "backbone_swin_tiny_d663", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 5, "index": 812, "name": "backbone_swin_tiny_d368", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 6, "index": 763, "name": "backbone_swin_tiny_d319", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 7, "index": 728, "name": "backbone_swin_tiny_d284", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 8, "index": 711, "name": "backbone_swin_tiny_d267", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 9, "index": 837, "name": "backbone_swin_tiny_d393", "method": "backbone", "subfamily": "backbone"},
+      {"rank": 10, "index": 941, "name": "backbone_swin_tiny_d497", "method": "backbone", "subfamily": "backbone"}
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "rgb_bins": 16,
+  "hue_bins": 18,
+  "sat_threshold": 30,
+  "lbp_neighbours": 8,
+  "lbp_radius": 1.0,
+  "lbp_grid": [
+    4,
+    4
+  ],
+  "glcm_levels": 16,
+  "glcm_distances": [
+    1,
+    2
+  ],
+  "glcm_angles": [
+    0,
+    45,
+    90,
+    135
+  ],
+  "hog_cell_size": 16,
+  "hog_block_cells": 2,
+  "hog_bins": 9,
+  "hog_clip": 0.2,
+  "pooled_hog_grid": [
+    4,
+    4
+  ]
+}

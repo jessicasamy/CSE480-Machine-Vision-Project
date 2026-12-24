@@ -1,0 +1,29 @@
+{
+  "train": {
+    "num_images": 2944,
+    "mean_keypoints": 388.17,
+    "median_keypoints": 356.0,
+    "min_keypoints": 39,
+    "max_keypoints": 1701,
+    "zero_keypoint_count": 0,
+    "sift_ms_per_image": 27.6936
+  },
+  "val": {
+    "num_images": 736,
+    "mean_keypoints": 393.62,
+    "median_keypoints": 347.0,
+    "min_keypoints": 55,
+    "max_keypoints": 1276,
+    "zero_keypoint_count": 0,
+    "sift_ms_per_image": 26.6666
+  },
+  "test": {
+    "num_images": 3669,
+    "mean_keypoints": 397.76,
+    "median_keypoints": 359.0,
+    "min_keypoints": 50,
+    "max_keypoints": 1375,
+    "zero_keypoint_count": 0,
+    "sift_ms_per_image": 27.6409
+  }
+}

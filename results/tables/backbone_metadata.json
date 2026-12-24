@@ -1,0 +1,21 @@
+{
+  "model_name": "swin_tiny_patch4_window7_224",
+  "weights_tag": "ms_in1k",
+  "embedding_dim": 768,
+  "total_params": 27519354,
+  "trainable_params": 0,
+  "input_size": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "pooling": "global_average_pool",
+  "device": "cuda",
+  "ms_per_image": 4.0558
+}

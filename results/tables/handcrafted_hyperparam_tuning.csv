@@ -1,0 +1,13 @@
+family,setting,dim,val_1nn_acc,val_1nn_acc_pct,ms_per_img
+colour,"rgb=8, hue=12",60,0.12228,12.23,13.826
+colour,"rgb=16, hue=18",90,0.12364,12.36,13.375
+colour,"rgb=32, hue=36",156,0.11685,11.68,13.223
+lbp,"P=8, R=1.0, grid=2x2",50,0.08288,8.29,1.427
+lbp,"P=8, R=1.0, grid=4x4",170,0.11277,11.28,2.03
+lbp,"P=8, R=2.0, grid=4x4",170,0.10326,10.33,1.799
+glcm,"levels=16, dists=[1, 2]",40,0.06793,6.79,2.439
+glcm,"levels=16, dists=[1, 2, 3]",60,0.06522,6.52,3.266
+glcm,"levels=32, dists=[1, 2]",40,0.06658,6.66,2.952
+hog,"cell=8, block=2x2, bins=9",8100,0.05435,5.43,1.665
+hog,"cell=16, block=2x2, bins=9",1764,0.0788,7.88,1.451
+hog,"cell=8, block=2x2, bins=12",10800,0.0625,6.25,1.917

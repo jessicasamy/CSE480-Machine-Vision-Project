@@ -1,0 +1,5 @@
+k_selected,setting,val_acc_pct,val_macro_f1,test_acc_pct,test_macro_f1,selection_time_sec,n_handcrafted,n_backbone,n_bovw,n_colour,n_lbp,n_glcm,n_pooled_hog,is_chosen_on_val
+1312,ALL (no selection),91.3,0.9126,88.39,0.88142,0.0,444,768,100,90,170,40,144,False
+20,mRMR k=20,80.16,0.79645,78.74,0.77951,16.6964,0,20,0,0,0,0,0,False
+50,mRMR k=50,89.13,0.88678,87.0,0.86672,29.2543,0,50,0,0,0,0,0,False
+100,mRMR k=100,90.76,0.90547,88.09,0.87715,50.4515,0,100,0,0,0,0,0,True
