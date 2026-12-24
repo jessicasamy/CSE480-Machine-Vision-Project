@@ -48,7 +48,7 @@ This repository implements the two-milestone **Oxford-IIIT Pet** computer vision
 | `01_data_splits_and_caches.ipynb` | M1 (Steps 2–3) | Download Oxford-IIIT Pet, create frozen stratified `80/20` splits, build `64/96/128/224` `.npy` caches |
 | `02_m1_preprocessing_ablation.ipynb` | M1 (Step 4) | One-change-at-a-time from-scratch preprocessing ablation (Table 1.1 & histogram figures) |
 | `03_m1_feature_extraction.ipynb` | M1 (Steps 5–8) | Handcrafted tuning/vis, frozen Swin-Tiny backbone, SIFT BoVW, `.npy` matrices & `feature_dictionary.json` |
-| `04_m1_knn_mrmr_and_costs.ipynb` | M1 (Steps 9–12) | Vectorised NumPy 1-NN/K-NN grid search, mRMR selection, cost benchmarking (Tables 1.2–1.5 & figures) |
+| `04_m1_knn_mrmr_and_costs.ipynb` | M1 (Steps 9–12) | NumPy 1-NN/K-NN grid search, `mrmr_selection`, 37×37 confusion matrices, and Tables 1.2–1.5 |
 | `05_m1_demo_reproduce.ipynb` | M1 (Step 13) | Fast demo notebook reproducing a table from cached features in minutes |
 | `06_m2_classifiers_and_tuning.ipynb` | M2 | Fine-tune 3 pretrained classifiers (≤ 8 trials each) + random search on winner (≤ 30 trials) |
 | `07_m2_semantic_segmentation.ipynb` | M2 | Train encoder-decoder model for 3-class trimap segmentation (`256×256`, nearest-neighbour masks) |
