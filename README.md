@@ -44,9 +44,9 @@ This repository implements the two-milestone **Oxford-IIIT Pet** computer vision
 
 | Notebook | Milestone | Purpose |
 | :--- | :--- | :--- |
-| `00_colab_environment_check.ipynb` | Setup | Verify Colab runtime, GPU, library versions, `mrmr_selection` defaults, and run `pytest` |
-| `01_data_splits_and_caches.ipynb` | M1 (Steps 2–3) | Download Oxford-IIIT Pet, create frozen stratified splits, build `64/96/128/224` `.npy` caches |
-| `02_m1_preprocessing_ablation.ipynb` | M1 (Step 4) | One-change-at-a-time preprocessing ablation (Table 1.1 & histogram figures) |
+| `00_colab_environment_check.ipynb` | Setup (Step 1) | Verify Colab runtime, GPU, library versions, `mrmr_selection` defaults, and run `pytest` |
+| `01_data_splits_and_caches.ipynb` | M1 (Steps 2–3) | Download Oxford-IIIT Pet, create frozen stratified `80/20` splits, build `64/96/128/224` `.npy` caches |
+| `02_m1_preprocessing_ablation.ipynb` | M1 (Step 4) | One-change-at-a-time from-scratch preprocessing ablation (Table 1.1 & histogram figures) |
 | `03_m1_feature_extraction.ipynb` | M1 (Steps 5–8) | Handcrafted descriptors, frozen ViT backbone, SIFT BoVW, `.npy` matrices & `feature_dictionary.json` |
 | `04_m1_knn_mrmr_and_costs.ipynb` | M1 (Steps 9–12) | Vectorised NumPy 1-NN/K-NN grid search, mRMR selection, cost benchmarking (Tables 1.2–1.5 & figures) |
 | `05_m1_demo_reproduce.ipynb` | M1 (Step 13) | Fast demo notebook reproducing a table from cached features in minutes |
