@@ -32,6 +32,7 @@ from src.knn_classifier import (
     confusion_matrix_np,
     macro_f1_score_np,
     majority_vote_with_nearest_tiebreak,
+    rank_nearest_labels,
 )
 
 
@@ -87,13 +88,13 @@ def test_hog_properties_and_skimage_crosscheck() -> None:
     const_gray = np.full((64, 64), fill_value=90, dtype=np.uint8)
     assert np.allclose(extract_hog_features(const_gray, cell_size=8, block_cells=2, num_bins=9), 0.0)
 
-    # Vertical step edge => strong horizontal gradient => energy concentrated at 0 deg (bin 0)
+    # Vertical step edge => theta = 0 deg (equidistant between bin 0 center 10 deg and bin 8 center 170 deg)
     step = np.zeros((64, 64), dtype=np.uint8)
     step[:, 32:] = 255
     cell_hists = compute_hog_cell_histograms(step, cell_size=8, num_bins=9)
     total_by_bin = cell_hists.sum(axis=(0, 1))
-    assert int(np.argmax(total_by_bin)) == 0
-    assert total_by_bin[0] > 0.9 * total_by_bin.sum()
+    assert (total_by_bin[0] + total_by_bin[-1]) > 0.99 * total_by_bin.sum()
+    assert np.allclose(total_by_bin[1:-1], 0.0)
 
     # Output dimensions match formula
     hog_128 = extract_hog_features(np.zeros((128, 128), dtype=np.uint8), cell_size=8, block_cells=2, num_bins=9)
@@ -147,14 +148,32 @@ def test_knn_matches_sklearn_and_tiebreak() -> None:
     nn1 = NearestNeighbourClassifier(k=1, metric="euclidean", num_classes=5).fit(X_tr_s, y_tr)
     assert np.array_equal(nn1.predict(X_tr_s), y_tr)
 
-    # Compare against sklearn for Euclidean and Cosine
+    # Compare against sklearn for Euclidean and Cosine:
+    # sklearn breaks vote ties by lowest class ID, whereas the project spec breaks ties by nearest neighbour.
     for metric in ("euclidean", "cosine"):
         clf_ours = NearestNeighbourClassifier(k=5, metric=metric, num_classes=5).fit(X_tr_s, y_tr)
         preds_multi = clf_ours.predict_for_k_list(X_q_s, k_values=(1, 5))
-        for k_val in (1, 5):
-            clf_sk = KNeighborsClassifier(n_neighbors=k_val, metric=metric, weights="uniform").fit(X_tr_s, y_tr)
-            preds_sk = clf_sk.predict(X_q_s)
-            assert np.array_equal(preds_multi[k_val], preds_sk), f"Mismatch for metric={metric}, k={k_val}"
+
+        clf_sk_1 = KNeighborsClassifier(n_neighbors=1, metric=metric, weights="uniform").fit(X_tr_s, y_tr)
+        assert np.array_equal(preds_multi[1], clf_sk_1.predict(X_q_s)), f"1-NN mismatch for metric={metric}"
+
+        clf_sk_5 = KNeighborsClassifier(n_neighbors=5, metric=metric, weights="uniform").fit(X_tr_s, y_tr)
+        preds_sk = clf_sk_5.predict(X_q_s)
+        ordered = rank_nearest_labels(X_tr_s, y_tr, X_q_s, max_k=5, metric=metric)
+        non_tied = np.array(
+            [np.sum(np.bincount(row, minlength=5) == np.bincount(row, minlength=5).max()) == 1 for row in ordered]
+        )
+        assert np.array_equal(preds_multi[5][non_tied], preds_sk[non_tied]), (
+            f"Non-tied 5-NN mismatch for metric={metric}"
+        )
+        for idx in np.flatnonzero(~non_tied):
+            row = ordered[idx]
+            cnt = np.bincount(row, minlength=5)
+            tied_classes = np.flatnonzero(cnt == cnt.max())
+            expected_nearest = row[np.isin(row, tied_classes)][0]
+            assert preds_multi[5][idx] == expected_nearest, (
+                f"Tie-break mismatch for metric={metric} at query {idx}"
+            )
 
     # Tie-break test: K=4, 2 votes for class 2 and 2 votes for class 0; class 2 is closest => predict 2
     ordered = np.array([[2, 0, 0, 2]], dtype=np.int64)

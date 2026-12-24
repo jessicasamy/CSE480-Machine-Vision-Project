@@ -33,18 +33,26 @@ def _resolve_drive_project_dir(drive_project_dir: str | Path | None = None) -> P
 def setup_colab_workspace(
     mount_drive: bool = True,
     drive_project_dir: str | Path | None = None,
-    symlink_dirs: tuple[str, ...] = ("data",),
+    symlink_dirs: tuple[str, ...] = (),
 ) -> dict[str, Path]:
-    """Prepare the Google Colab runtime and link persistent Google Drive folders.
+    """Prepare the Google Colab runtime and link/restore persistent Google Drive folders.
 
-    Large raw/cached datasets (``data/`` by default) are symlinked to Google Drive
-    so they survive Colab session disconnects without bloating the Git repo.
+    Keeping ``data/raw`` and ``data/cache`` on Colab's fast local NVMe SSD (instead of
+    symlinking onto Drive FUSE) avoids slow 15,000-file extraction bottlenecks. Completed
+    ``data/cache/*.npy`` files are restored from Drive automatically once
+    ``cache_manifest.json`` exists.
     """
     repo_root = ensure_repo_on_path()
     paths: dict[str, Path] = {"repo_root": repo_root}
 
+    # Unlink any legacy data symlink so raw/cached datasets use fast local NVMe SSD
+    legacy_data_link = repo_root / "data"
+    if "data" not in symlink_dirs and legacy_data_link.is_symlink():
+        legacy_data_link.unlink()
+        print(f"Removed legacy symlink {legacy_data_link} to use fast local SSD.")
+
     # Ensure standard repository folders exist locally
-    for rel in ("splits", "features", "results/tables", "results/figures", "report"):
+    for rel in ("splits", "features", "results/tables", "results/figures", "report", "data/raw", "data/cache", "checkpoints"):
         p = repo_root / rel
         p.mkdir(parents=True, exist_ok=True)
         paths[rel.replace("/", "_")] = p
@@ -60,7 +68,6 @@ def setup_colab_workspace(
         paths["drive_root"] = drive_root
 
         for rel in (
-            "data/raw",
             "data/cache",
             "splits",
             "features",
@@ -83,12 +90,8 @@ def setup_colab_workspace(
                 print(f"Directory already exists locally (not symlinked): {link_path}")
             paths[f"link_{name}"] = link_path
 
-        # Restore previously generated artifacts from Drive into the fresh Colab VM
+        # Restore previously generated artifacts (and completed cache) from Drive
         restore_artifacts_from_drive(drive_project_dir=drive_root)
-    else:
-        for rel in ("data/raw", "data/cache", "checkpoints"):
-            p = repo_root / rel
-            p.mkdir(parents=True, exist_ok=True)
 
     return paths
 
@@ -105,8 +108,12 @@ def restore_artifacts_from_drive(
     if not drive_root.exists():
         return []
 
+    folders_to_restore = list(folders)
+    if (drive_root / "data" / "cache" / "cache_manifest.json").is_file():
+        folders_to_restore.append("data/cache")
+
     restored: list[Path] = []
-    for rel in folders:
+    for rel in folders_to_restore:
         src_dir = drive_root / rel
         if not src_dir.exists():
             continue

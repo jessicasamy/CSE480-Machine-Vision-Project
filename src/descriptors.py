@@ -318,10 +318,10 @@ def compute_hog_cell_histograms(
     ori_crop = orientation[:crop_h, :crop_w]
 
     bin_width = 180.0 / float(num_bins)
-    bin_pos = ori_crop / bin_width
-    bin_low = np.floor(bin_pos).astype(np.int64) % num_bins
+    shifted = (ori_crop / bin_width) - 0.5
+    bin_low = np.floor(shifted).astype(np.int64) % num_bins
     bin_high = (bin_low + 1) % num_bins
-    frac_high = (bin_pos - np.floor(bin_pos)).astype(np.float32)
+    frac_high = (shifted - np.floor(shifted)).astype(np.float32)
     frac_low = np.float32(1.0) - frac_high
 
     cell_rows = np.repeat(np.arange(n_cells_y, dtype=np.int64), cell_size)[:, None]
