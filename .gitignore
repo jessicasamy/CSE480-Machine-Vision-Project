@@ -1,0 +1,34 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter / Colab local checkpoints
+.ipynb_checkpoints/
+
+# Large local datasets & model checkpoints (stored on Google Drive in Colab)
+data/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Course description & guide PDFs in root (report/*.pdf stays tracked)
+/*.pdf
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

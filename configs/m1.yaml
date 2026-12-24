@@ -1,0 +1,68 @@
+seed: 42
+
+colab:
+  drive_mount_point: "/content/drive"
+  drive_project_dir: "/content/drive/MyDrive/CSE480_Pet_Project"
+
+paths:
+  data_raw: "data/raw"
+  data_cache: "data/cache"
+  splits_dir: "splits"
+  features_dir: "features"
+  tables_dir: "results/tables"
+  figures_dir: "results/figures"
+
+dataset:
+  name: "OxfordIIITPet"
+  num_classes: 37
+  val_ratio: 0.20
+  stratify: true
+
+resize:
+  policy: "direct"
+  shrink_interpolation: "INTER_AREA"
+  enlarge_interpolation: "INTER_LINEAR"
+  sizes: [64, 96, 128, 224]
+
+preprocessing:
+  size: 128
+  filter: "none"          # none | mean_3 | mean_5 | gaussian_5_s1 | gaussian_5_s2 | median_3 | median_5
+  contrast: "none"        # none | stretch_2_98 | hist_eq
+  normalise: false
+
+descriptors:
+  colour:
+    bins_rgb: 16
+    bins_hue: 18
+    sat_min: 30
+  lbp:
+    P: 8
+    R: 1
+    grid: [4, 4]
+  glcm:
+    levels: 16
+    distances: [1, 2]
+    angles: [0, 45, 90, 135]
+  hog:
+    cell_size: 8
+    block_size: 2
+    bins: 9
+    clip: 0.2
+    pooled_grid: [4, 4]
+
+backbone:
+  model_name: "swin_tiny_patch4_window7_224"
+  input_size: 224
+  batch_size: 64
+
+bovw:
+  input_size: 224
+  max_descriptors_per_image: 200
+  vocab_sizes: [100, 200, 500]
+
+mrmr:
+  k_values: [20, 50, 100]
+
+knn:
+  k_values: [3, 5, 9, 15]
+  metrics: ["euclidean", "cosine"]

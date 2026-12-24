@@ -1,0 +1,10 @@
+[project]
+name = "cse480-oxford-pet"
+version = "0.1.0"
+description = "CSE480 Machine Vision (Fall 2026) - Oxford-IIIT Pet Recognition & Segmentation (Google Colab)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"

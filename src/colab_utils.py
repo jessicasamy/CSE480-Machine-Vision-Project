@@ -1,0 +1,119 @@
+"""Google Colab workspace setup and Google Drive persistence helpers."""
+
+from __future__ import annotations
+
+import shutil
+import sys
+from pathlib import Path
+
+from src.config import PROJECT_ROOT, load_config
+
+
+def is_colab() -> bool:
+    """Return True when executing inside a Google Colab kernel."""
+    return "google.colab" in sys.modules
+
+
+def ensure_repo_on_path() -> Path:
+    """Ensure ``PROJECT_ROOT`` is at the front of ``sys.path`` and return it."""
+    root_str = str(PROJECT_ROOT)
+    if root_str in sys.path:
+        sys.path.remove(root_str)
+    sys.path.insert(0, root_str)
+    return PROJECT_ROOT
+
+
+def _resolve_drive_project_dir(drive_project_dir: str | Path | None = None) -> Path:
+    if drive_project_dir is not None:
+        return Path(drive_project_dir)
+    cfg = load_config()
+    return Path(cfg["colab"]["drive_project_dir"])
+
+
+def setup_colab_workspace(
+    mount_drive: bool = True,
+    drive_project_dir: str | Path | None = None,
+    symlink_dirs: tuple[str, ...] = ("data",),
+) -> dict[str, Path]:
+    """Prepare the Google Colab runtime and link persistent Google Drive folders.
+
+    Large raw/cached datasets (``data/`` by default) are symlinked to Google Drive
+    so they survive Colab session disconnects without bloating the Git repo.
+    """
+    repo_root = ensure_repo_on_path()
+    paths: dict[str, Path] = {"repo_root": repo_root}
+
+    # Ensure standard repository folders exist locally
+    for rel in ("splits", "features", "results/tables", "results/figures", "report"):
+        p = repo_root / rel
+        p.mkdir(parents=True, exist_ok=True)
+        paths[rel.replace("/", "_")] = p
+
+    if is_colab() and mount_drive:
+        from google.colab import drive  # type: ignore[import-not-found]
+
+        cfg = load_config()
+        mount_point = cfg["colab"].get("drive_mount_point", "/content/drive")
+        drive.mount(mount_point, force_remount=False)
+
+        drive_root = _resolve_drive_project_dir(drive_project_dir)
+        paths["drive_root"] = drive_root
+
+        for rel in (
+            "data/raw",
+            "data/cache",
+            "splits",
+            "features",
+            "results/tables",
+            "results/figures",
+            "checkpoints",
+        ):
+            (drive_root / rel).mkdir(parents=True, exist_ok=True)
+
+        for name in symlink_dirs:
+            target = drive_root / name
+            target.mkdir(parents=True, exist_ok=True)
+            link_path = repo_root / name
+            if not link_path.exists() and not link_path.is_symlink():
+                link_path.symlink_to(target, target_is_directory=True)
+                print(f"Linked {link_path} -> {target}")
+            elif link_path.is_symlink():
+                print(f"Symlink already exists: {link_path} -> {link_path.resolve()}")
+            else:
+                print(f"Directory already exists locally (not symlinked): {link_path}")
+            paths[f"link_{name}"] = link_path
+    else:
+        for rel in ("data/raw", "data/cache", "checkpoints"):
+            p = repo_root / rel
+            p.mkdir(parents=True, exist_ok=True)
+
+    return paths
+
+
+def sync_artifacts_to_drive(
+    drive_project_dir: str | Path | None = None,
+    folders: tuple[str, ...] = ("splits", "features", "results"),
+) -> list[Path]:
+    """Copy lightweight project artifacts (splits, features, results) to Google Drive."""
+    if not is_colab():
+        print("Not running in Google Colab; skipping Drive sync.")
+        return []
+
+    drive_root = _resolve_drive_project_dir(drive_project_dir)
+    if not drive_root.parent.exists():
+        raise RuntimeError(
+            f"Google Drive path {drive_root.parent} is not mounted. "
+            "Call setup_colab_workspace(mount_drive=True) first."
+        )
+
+    synced: list[Path] = []
+    for rel in folders:
+        src_dir = PROJECT_ROOT / rel
+        if not src_dir.exists():
+            continue
+        dst_dir = drive_root / rel
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(src_dir, dst_dir, dirs_exist_ok=True)
+        synced.append(dst_dir)
+        print(f"Synced {src_dir} -> {dst_dir}")
+    return synced
