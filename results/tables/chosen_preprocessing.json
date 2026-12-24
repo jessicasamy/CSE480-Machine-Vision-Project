@@ -1,0 +1,15 @@
+{
+  "name": "gaussian_5x5_sigma1",
+  "description": "Gaussian filter (5x5, sigma=1.0)",
+  "size": 128,
+  "resize_policy": "direct",
+  "filter_type": "gauss_5_s1",
+  "contrast_type": "none",
+  "intensity_norm": false,
+  "val_accuracy": 0.18071,
+  "val_accuracy_pct": 18.07,
+  "val_macro_f1": 0.17003,
+  "baseline_val_accuracy_pct": 16.71,
+  "delta_vs_baseline_pct": 1.36,
+  "note": "With n_val=736, 1.0% accuracy corresponds to ~7.4 images."
+}

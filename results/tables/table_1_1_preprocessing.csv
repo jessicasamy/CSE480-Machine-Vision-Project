@@ -1,0 +1,14 @@
+name,changed_factor,description,size,filter_type,contrast_type,intensity_norm,feature_count,val_accuracy,val_accuracy_pct,val_macro_f1,time_per_image_ms,predict_ms_per_image,delta_val_acc_pct
+baseline_128,baseline,"Resize 128x128 only (no filter, no contrast, no normalisation)",128,none,none,False,444,0.16712,16.71,0.15392,18.404,0.0826,-0.0
+mean_3x3,filtering,Mean box filter (3x3),128,mean_3,none,False,444,0.17527,17.53,0.16729,18.611,0.0407,0.82
+mean_5x5,filtering,Mean box filter (5x5),128,mean_5,none,False,444,0.15897,15.9,0.15236,18.157,0.0724,-0.81
+gaussian_5x5_sigma1,filtering,"Gaussian filter (5x5, sigma=1.0)",128,gauss_5_s1,none,False,444,0.18071,18.07,0.17003,18.442,0.0407,1.36
+gaussian_5x5_sigma2,filtering,"Gaussian filter (5x5, sigma=2.0)",128,gauss_5_s2,none,False,444,0.15897,15.9,0.15118,18.665,0.078,-0.81
+median_3x3,filtering,Median filter (3x3),128,median_3,none,False,444,0.16712,16.71,0.15501,23.236,0.0394,-0.0
+median_5x5,filtering,Median filter (5x5),128,median_5,none,False,444,0.17391,17.39,0.16539,31.031,0.0899,0.68
+contrast_stretch_2_98,contrast,Percentile contrast stretch (2%-98%) on HSV V channel,128,none,stretch_2_98,False,444,0.17527,17.53,0.16143,17.928,0.0402,0.82
+histogram_equalisation,contrast,CDF histogram equalisation on HSV V channel,128,none,hist_eq,False,444,0.1644,16.44,0.15548,18.382,0.0974,-0.27
+intensity_normalisation,normalisation,Per-image z-score intensity normalisation (clipped +-3 sigma),128,none,none,True,444,0.1712,17.12,0.15974,18.374,0.0381,0.41
+resize_96x96,resizing,Resolution reduced to 96x96,96,none,none,False,444,0.16984,16.98,0.15836,11.576,0.042,0.27
+resize_64x64,resizing,Resolution reduced to 64x64,64,none,none,False,444,0.16848,16.85,0.1556,7.303,0.0717,0.14
+combined_winners,combined,Combination of individual factors that improved over baseline_128 on VAL,96,gauss_5_s1,stretch_2_98,True,444,0.14946,14.95,0.1402,12.541,0.0865,-1.76
