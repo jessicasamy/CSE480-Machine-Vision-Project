@@ -7,6 +7,8 @@ and colour-space conversion (``cv2.cvtColor``) are delegated to libraries.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
+from pathlib import Path
 from typing import Callable
 
 import cv2
@@ -339,3 +341,35 @@ def build_table_1_1_ablation_specs(resize_policy: str = "direct") -> list[Prepro
             resize_policy=resize_policy,
         ),
     ]
+
+
+def load_chosen_preprocessing_spec(
+    json_path: str | Path,
+    default_resize_policy: str = "direct",
+) -> PreprocessingSpec:
+    """Load the winning Table 1.1 preprocessing spec, or fall back to baseline_128 if absent."""
+    path = Path(json_path)
+    if not path.is_file():
+        print(
+            f"Chosen preprocessing file not found at {path}; "
+            "falling back to default baseline_128 configuration."
+        )
+        return PreprocessingSpec(
+            name="baseline_128",
+            description="Resize 128x128 only (default fallback)",
+            changed_factor="baseline",
+            size=128,
+            resize_policy=default_resize_policy,
+        )
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return PreprocessingSpec(
+        name=str(data.get("name", "chosen")),
+        description=str(data.get("description", "Selected from Table 1.1 VAL ablation")),
+        changed_factor="chosen",
+        size=int(data["size"]),
+        resize_policy=str(data.get("resize_policy", default_resize_policy)),
+        filter_type=str(data.get("filter_type", "none")),
+        contrast_type=str(data.get("contrast_type", "none")),
+        intensity_norm=bool(data.get("intensity_norm", False)),
+    )

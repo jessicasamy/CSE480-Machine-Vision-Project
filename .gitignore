@@ -24,6 +24,9 @@ checkpoints/
 *.pth
 *.ckpt
 
+# Unpooled HOG matrix exceeds GitHub's 100 MB file limit (persisted on Google Drive)
+features/hog_X_*.npy
+
 # Course description & guide PDFs in root (report/*.pdf stays tracked)
 /*.pdf
 

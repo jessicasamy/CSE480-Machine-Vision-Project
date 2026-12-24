@@ -7,6 +7,7 @@ No ready-made descriptor functions (e.g. ``skimage.feature.*``) are used here.
 from __future__ import annotations
 
 import functools
+from dataclasses import dataclass
 from typing import Sequence
 
 import cv2
@@ -426,8 +427,168 @@ def get_pooled_hog_feature_names(
 
 
 # ---------------------------------------------------------------------------
-# Table 1.1 Fixed Handcrafted Probe (444 features, resolution-invariant)
+# HOG Visualisation, Combined Handcrafted Spec & Table 1.1 Probe
 # ---------------------------------------------------------------------------
+
+
+def render_hog_orientation_map(
+    gray_u8: np.ndarray,
+    cell_size: int = 8,
+    num_bins: int = 9,
+) -> np.ndarray:
+    """Render a from-scratch edge-orientation glyph image from HOG cell histograms.
+
+    Each bin draws an anti-aliased line segment perpendicular to the gradient direction
+    (aligned with the actual edge) with brightness proportional to normalized bin magnitude.
+    """
+    cell_hists = compute_hog_cell_histograms(gray_u8, cell_size=cell_size, num_bins=num_bins)
+    canvas = np.zeros(gray_u8.shape, dtype=np.uint8)
+    max_val = float(cell_hists.max())
+    if max_val <= 1e-8:
+        return canvas
+
+    norm_hists = cell_hists / max_val
+    n_cy, n_cx, _ = cell_hists.shape
+    half_len = max(2.0, cell_size * 0.45)
+    bin_width_rad = np.pi / float(num_bins)
+
+    for cy in range(n_cy):
+        center_y = cy * cell_size + cell_size * 0.5
+        for cx in range(n_cx):
+            center_x = cx * cell_size + cell_size * 0.5
+            for b in range(num_bins):
+                strength = float(norm_hists[cy, cx, b])
+                if strength < 0.05:
+                    continue
+                # Gradient angle is at bin center; edge direction is perpendicular (+pi/2)
+                edge_angle = (b + 0.5) * bin_width_rad + (np.pi * 0.5)
+                dx = half_len * np.cos(edge_angle)
+                dy = half_len * np.sin(edge_angle)
+                pt1 = (int(round(center_x - dx)), int(round(center_y - dy)))
+                pt2 = (int(round(center_x + dx)), int(round(center_y + dy)))
+                intensity = int(np.clip(round(strength * 255.0), 0, 255))
+                cv2.line(canvas, pt1, pt2, color=intensity, thickness=1, lineType=cv2.LINE_AA)
+
+    return canvas
+
+
+@dataclass(frozen=True)
+class HandcraftedParams:
+    """Locked hyperparameter bundle for Method 1 handcrafted descriptor extraction."""
+
+    rgb_bins: int = 16
+    hue_bins: int = 18
+    sat_threshold: int = 30
+    lbp_neighbours: int = 8
+    lbp_radius: float = 1.0
+    lbp_grid: tuple[int, int] = (4, 4)
+    glcm_levels: int = 16
+    glcm_distances: tuple[int, ...] = (1, 2)
+    glcm_angles: tuple[int, ...] = (0, 45, 90, 135)
+    hog_cell_size: int = 8
+    hog_block_cells: int = 2
+    hog_bins: int = 9
+    hog_clip: float = 0.2
+    pooled_hog_grid: tuple[int, int] = (4, 4)
+
+
+def _hog_from_cell_hists(
+    cell_hists: np.ndarray,
+    block_cells: int = 2,
+    clip_limit: float = 0.2,
+    eps: float = 1e-6,
+) -> np.ndarray:
+    """Compute vectorised L2-Hys block-normalised HOG from precomputed cell histograms."""
+    n_cy, n_cx, num_bins = cell_hists.shape
+    if n_cy < block_cells or n_cx < block_cells:
+        raise ValueError(f"Cell grid ({n_cy}, {n_cx}) is smaller than block_cells={block_cells}.")
+    blocks = sliding_window_view(cell_hists, window_shape=(block_cells, block_cells), axis=(0, 1))
+    blocks = np.transpose(blocks, (0, 1, 3, 4, 2))
+    n_by, n_bx = blocks.shape[0], blocks.shape[1]
+    block_vecs = blocks.reshape(n_by * n_bx, block_cells * block_cells * num_bins).astype(np.float32)
+
+    norms = np.sqrt(np.sum(block_vecs**2, axis=1, keepdims=True) + eps**2)
+    normalized = np.minimum(block_vecs / norms, np.float32(clip_limit))
+    renorms = np.sqrt(np.sum(normalized**2, axis=1, keepdims=True) + eps**2)
+    return (normalized / renorms).ravel().astype(np.float32)
+
+
+def _pooled_hog_from_cell_hists(
+    cell_hists: np.ndarray,
+    pool_grid: tuple[int, int] = (4, 4),
+    eps: float = 1e-6,
+) -> np.ndarray:
+    """Pool precomputed cell histograms over a coarse spatial grid and L2-normalise."""
+    n_cy, n_cx, _ = cell_hists.shape
+    grid_rows, grid_cols = pool_grid
+    pooled: list[np.ndarray] = []
+    for row in range(grid_rows):
+        y0 = (row * n_cy) // grid_rows
+        y1 = max(y0 + 1, ((row + 1) * n_cy) // grid_rows)
+        for col in range(grid_cols):
+            x0 = (col * n_cx) // grid_cols
+            x1 = max(x0 + 1, ((col + 1) * n_cx) // grid_cols)
+            vec = cell_hists[y0:y1, x0:x1].sum(axis=(0, 1))
+            vec = vec / (np.linalg.norm(vec) + eps)
+            pooled.append(vec.astype(np.float32))
+    return np.concatenate(pooled).astype(np.float32)
+
+
+def extract_all_handcrafted_families(
+    rgb_u8: np.ndarray,
+    params: HandcraftedParams,
+) -> dict[str, np.ndarray]:
+    """Extract all 5 handcrafted families plus ``handcrafted_all`` without duplicating work.
+
+    ``handcrafted_all`` concatenates ``[colour, lbp, glcm, pooled_hog]`` so the high-dimensional
+    unpooled ``hog`` block does not dominate z-score-standardised distances. Full ``hog`` is
+    still returned separately for standalone evaluation in Tables 1.2 and 1.3.
+    """
+    gray_u8 = rgb_to_gray_u8(rgb_u8)
+
+    colour = extract_colour_features(
+        rgb_u8,
+        rgb_bins=params.rgb_bins,
+        hue_bins=params.hue_bins,
+        sat_threshold=params.sat_threshold,
+    )
+    lbp = extract_lbp_features(
+        gray_u8,
+        num_neighbours=params.lbp_neighbours,
+        radius=params.lbp_radius,
+        grid_shape=params.lbp_grid,
+    )
+    glcm = extract_glcm_features(
+        gray_u8,
+        num_levels=params.glcm_levels,
+        distances=params.glcm_distances,
+        angles_deg=params.glcm_angles,
+    )
+
+    cell_hists = compute_hog_cell_histograms(
+        gray_u8,
+        cell_size=params.hog_cell_size,
+        num_bins=params.hog_bins,
+    )
+    hog = _hog_from_cell_hists(
+        cell_hists,
+        block_cells=params.hog_block_cells,
+        clip_limit=params.hog_clip,
+    )
+    pooled_hog = _pooled_hog_from_cell_hists(
+        cell_hists,
+        pool_grid=params.pooled_hog_grid,
+    )
+    handcrafted_all = np.concatenate([colour, lbp, glcm, pooled_hog]).astype(np.float32)
+
+    return {
+        "colour": colour,
+        "lbp": lbp,
+        "glcm": glcm,
+        "hog": hog,
+        "pooled_hog": pooled_hog,
+        "handcrafted_all": handcrafted_all,
+    }
 
 
 def extract_ablation_probe(rgb_u8: np.ndarray) -> np.ndarray:

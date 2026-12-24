@@ -82,12 +82,48 @@ def setup_colab_workspace(
             else:
                 print(f"Directory already exists locally (not symlinked): {link_path}")
             paths[f"link_{name}"] = link_path
+
+        # Restore previously generated artifacts from Drive into the fresh Colab VM
+        restore_artifacts_from_drive(drive_project_dir=drive_root)
     else:
         for rel in ("data/raw", "data/cache", "checkpoints"):
             p = repo_root / rel
             p.mkdir(parents=True, exist_ok=True)
 
     return paths
+
+
+def restore_artifacts_from_drive(
+    drive_project_dir: str | Path | None = None,
+    folders: tuple[str, ...] = ("splits", "features", "results"),
+) -> list[Path]:
+    """Copy persisted artifacts from Google Drive into the local repo when missing locally."""
+    if not is_colab():
+        return []
+
+    drive_root = _resolve_drive_project_dir(drive_project_dir)
+    if not drive_root.exists():
+        return []
+
+    restored: list[Path] = []
+    for rel in folders:
+        src_dir = drive_root / rel
+        if not src_dir.exists():
+            continue
+        dst_dir = PROJECT_ROOT / rel
+        for src_file in src_dir.rglob("*"):
+            if not src_file.is_file() or src_file.name == ".gitkeep":
+                continue
+            rel_sub = src_file.relative_to(src_dir)
+            dst_file = dst_dir / rel_sub
+            if not dst_file.exists():
+                dst_file.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_file, dst_file)
+                restored.append(dst_file)
+
+    if restored:
+        print(f"Restored {len(restored)} artifact file(s) from Google Drive ({drive_root}).")
+    return restored
 
 
 def sync_artifacts_to_drive(
