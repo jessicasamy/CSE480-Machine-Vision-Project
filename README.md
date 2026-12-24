@@ -27,13 +27,18 @@ This repository implements the two-milestone **Oxford-IIIT Pet** computer vision
 
 ## Google Colab Workflow
 
-1. Push this repository to GitHub (or upload it to your Google Drive at `/content/drive/MyDrive/CSE480_Pet_Project`).
-2. Open any notebook in `notebooks/` directly in **Google Colab**.
+1. Repository: `https://github.com/jessicasamy/CSE480-Machine-Vision-Project` (**Private**).
+2. Open any notebook in `notebooks/` directly in **Google Colab** (`File -> Open notebook -> GitHub`, tick **Include private repos** once to authorize Colab).
 3. Select a GPU runtime when needed: **`Runtime -> Change runtime type -> T4 GPU`**.
 4. Run the bootstrap cell at the top of the notebook to:
    - Clone/locate the repository and install extra dependencies (`pip install -q -r requirements.txt`).
    - Mount **Google Drive** so raw/cached datasets (`data/`), model checkpoints, splits, features, and results persist across Colab disconnects.
    - Fix all random seeds (`SEED = 42`).
+
+### Cloning the Private Repository Inside Colab
+- Add a fine-grained GitHub Personal Access Token (with read-only **Contents** access to `CSE480-Machine-Vision-Project`) in Colab's **Secrets (`🔑`)** sidebar as `GITHUB_TOKEN` and toggle notebook access **on**.
+- Never paste or commit GitHub tokens directly inside notebook cells.
+- Alternatively, upload a copy of the repo folder to Google Drive at `/content/drive/MyDrive/CSE480_Pet_Project`.
 
 ### Planned Notebook Roadmap
 
