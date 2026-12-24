@@ -263,17 +263,3 @@ Output Embedding       [768]            (Classification head stripped: num_class
   2. Whole-image descriptors absorb cluttered backgrounds (motivating the **segmentation models** in Milestone 2).
   3. `bovw` vocabulary size was selected via `1-NN` Euclidean (`k=100`), though cosine later proved stronger (`k=500` reached `11.01%` `VAL` `1-NN`).
   4. `swin_tiny_patch4_window7_224` was frozen without domain adaptation — **Milestone 2** will quantify how much fine-tuning improves over `90.00%`, especially on look-alike cat/terrier breeds.
-
----
-
-## 8. Individual Contributions
-
-*(Update member names to match Git commit history before exporting final PDF.)*
-
-| Member | Modules / Notebooks Owned | Experiments & Figures | Report Sections & Tests |
-| :--- | :--- | :--- | :--- |
-| Member 1 | *Fill in* | *Fill in* | *Fill in* |
-| Member 2 | *Fill in* | *Fill in* | *Fill in* |
-| Member 3 | *Fill in* | *Fill in* | *Fill in* |
-| Member 4 | *Fill in* | *Fill in* | *Fill in* |
-| Member 5 | *Fill in* | *Fill in* | *Fill in* |
