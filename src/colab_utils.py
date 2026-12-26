@@ -133,11 +133,28 @@ def restore_artifacts_from_drive(
     return restored
 
 
+def _copy_file_plain(src: Path, dst: Path) -> None:
+    """Copy file bytes only (Google Drive FUSE rejects ``chmod``/``utime`` metadata calls)."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists():
+        try:
+            dst.unlink()
+        except OSError:
+            pass
+    shutil.copyfile(src, dst)
+
+
 def sync_artifacts_to_drive(
     drive_project_dir: str | Path | None = None,
     folders: tuple[str, ...] = ("splits", "features", "results"),
 ) -> list[Path]:
-    """Copy lightweight project artifacts (splits, features, results) to Google Drive."""
+    """Copy lightweight project artifacts (splits, features, results) to Google Drive.
+
+    Files are copied byte-for-byte without metadata updates and per-file errors are
+    reported without aborting the whole sync (a Drive mount can become read-only
+    when its auth expires or the account quota is full; re-mount with
+    ``drive.mount('/content/drive', force_remount=True)`` and call again).
+    """
     if not is_colab():
         print("Not running in Google Colab; skipping Drive sync.")
         return []
@@ -150,13 +167,37 @@ def sync_artifacts_to_drive(
         )
 
     synced: list[Path] = []
+    failures: list[tuple[Path, str]] = []
     for rel in folders:
         src_dir = PROJECT_ROOT / rel
         if not src_dir.exists():
             continue
         dst_dir = drive_root / rel
-        dst_dir.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(src_dir, dst_dir, dirs_exist_ok=True)
+        n_copied = 0
+        try:
+            dst_dir.mkdir(parents=True, exist_ok=True)
+        except OSError as exc:
+            failures.append((dst_dir, str(exc)))
+            print(f"[WARN] Could not create {dst_dir} on Google Drive: {exc}")
+            continue
+        for src_file in sorted(src_dir.rglob("*")):
+            if not src_file.is_file() or src_file.name == ".gitkeep":
+                continue
+            dst_file = dst_dir / src_file.relative_to(src_dir)
+            try:
+                _copy_file_plain(src_file, dst_file)
+                n_copied += 1
+            except OSError as exc:
+                failures.append((dst_file, str(exc)))
         synced.append(dst_dir)
-        print(f"Synced {src_dir} -> {dst_dir}")
+        print(f"Synced {src_dir} -> {dst_dir} ({n_copied} files)")
+    if failures:
+        print(
+            f"[WARN] {len(failures)} file(s) could not be synced to Google Drive. "
+            f"First failure: {failures[0][0]} -> {failures[0][1]}"
+        )
+        print(
+            "       The Drive mount may be read-only (expired auth or full quota). "
+            "Re-run: from google.colab import drive; drive.mount('/content/drive', force_remount=True), then sync again."
+        )
     return synced
