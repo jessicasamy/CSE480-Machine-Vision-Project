@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -28,6 +29,53 @@ def _resolve_drive_project_dir(drive_project_dir: str | Path | None = None) -> P
         return Path(drive_project_dir)
     cfg = load_config()
     return Path(cfg["colab"]["drive_project_dir"])
+
+
+def check_dir_writable(directory: str | Path) -> tuple[bool, str]:
+    """Return ``(writable, error_message)`` by writing and deleting a tiny probe file."""
+    dir_path = Path(directory)
+    if not dir_path.parent.exists():
+        return False, f"parent directory does not exist: {dir_path.parent}"
+    probe = dir_path / f".write_probe_{os.getpid()}"
+    try:
+        dir_path.mkdir(parents=True, exist_ok=True)
+        probe.write_bytes(b"ok")
+        probe.unlink()
+        return True, ""
+    except OSError as exc:
+        return False, f"{type(exc).__name__}: {exc}"
+
+
+def select_writable_drive_project_dir(
+    primary_dir: str | Path,
+    fallback_dir: str | Path | None = None,
+) -> tuple[Path, str]:
+    """Use the configured Drive project folder if writable, else an owned fallback folder.
+
+    A Google Drive folder shared from another account with Viewer permission raises
+    ``OSError: [Errno 30] Read-only file system`` even though ``MyDrive`` is writable.
+    When ``fallback_dir`` is provided, artifacts are stored there instead of failing.
+    """
+    primary = Path(primary_dir)
+    ok, reason = check_dir_writable(primary)
+    if ok:
+        print(f"Google Drive artifact folder is writable: {primary}")
+        return primary, "primary"
+    print(f"[WARN] Google Drive project folder is not writable: {primary} ({reason}).")
+    if fallback_dir is None:
+        raise PermissionError(f"Google Drive folder is not writable: {primary} ({reason})")
+    fallback = Path(fallback_dir)
+    fallback_ok, fallback_reason = check_dir_writable(fallback)
+    if not fallback_ok:
+        raise PermissionError(
+            f"Neither Drive folder is writable: {primary} ({reason}); "
+            f"{fallback} ({fallback_reason}). Ask the owner for Editor access or remount Drive."
+        )
+    print(
+        "[WARN] The shared project folder is probably shared with you as Viewer. "
+        f"Using your own writable Drive folder instead: {fallback}"
+    )
+    return fallback, "fallback"
 
 
 def setup_colab_workspace(
@@ -75,11 +123,17 @@ def setup_colab_workspace(
             "results/figures",
             "checkpoints",
         ):
-            (drive_root / rel).mkdir(parents=True, exist_ok=True)
+            try:
+                (drive_root / rel).mkdir(parents=True, exist_ok=True)
+            except OSError as exc:
+                print(f"[WARN] Could not create Drive folder {drive_root / rel}: {exc}")
 
         for name in symlink_dirs:
             target = drive_root / name
-            target.mkdir(parents=True, exist_ok=True)
+            try:
+                target.mkdir(parents=True, exist_ok=True)
+            except OSError as exc:
+                print(f"[WARN] Could not create Drive folder {target}: {exc}")
             link_path = repo_root / name
             if not link_path.exists() and not link_path.is_symlink():
                 link_path.symlink_to(target, target_is_directory=True)
@@ -133,11 +187,28 @@ def restore_artifacts_from_drive(
     return restored
 
 
+def _copy_file_plain(src: Path, dst: Path) -> None:
+    """Copy file bytes only (Google Drive FUSE rejects ``chmod``/``utime`` metadata calls)."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists():
+        try:
+            dst.unlink()
+        except OSError:
+            pass
+    shutil.copyfile(src, dst)
+
+
 def sync_artifacts_to_drive(
     drive_project_dir: str | Path | None = None,
     folders: tuple[str, ...] = ("splits", "features", "results"),
 ) -> list[Path]:
-    """Copy lightweight project artifacts (splits, features, results) to Google Drive."""
+    """Copy lightweight project artifacts (splits, features, results) to Google Drive.
+
+    Files are copied byte-for-byte without metadata updates and per-file errors are
+    reported without aborting the whole sync (a Drive mount can become read-only
+    when its auth expires or the account quota is full; re-mount with
+    ``drive.mount('/content/drive', force_remount=True)`` and call again).
+    """
     if not is_colab():
         print("Not running in Google Colab; skipping Drive sync.")
         return []
@@ -150,13 +221,37 @@ def sync_artifacts_to_drive(
         )
 
     synced: list[Path] = []
+    failures: list[tuple[Path, str]] = []
     for rel in folders:
         src_dir = PROJECT_ROOT / rel
         if not src_dir.exists():
             continue
         dst_dir = drive_root / rel
-        dst_dir.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(src_dir, dst_dir, dirs_exist_ok=True)
+        n_copied = 0
+        try:
+            dst_dir.mkdir(parents=True, exist_ok=True)
+        except OSError as exc:
+            failures.append((dst_dir, str(exc)))
+            print(f"[WARN] Could not create {dst_dir} on Google Drive: {exc}")
+            continue
+        for src_file in sorted(src_dir.rglob("*")):
+            if not src_file.is_file() or src_file.name == ".gitkeep":
+                continue
+            dst_file = dst_dir / src_file.relative_to(src_dir)
+            try:
+                _copy_file_plain(src_file, dst_file)
+                n_copied += 1
+            except OSError as exc:
+                failures.append((dst_file, str(exc)))
         synced.append(dst_dir)
-        print(f"Synced {src_dir} -> {dst_dir}")
+        print(f"Synced {src_dir} -> {dst_dir} ({n_copied} files)")
+    if failures:
+        print(
+            f"[WARN] {len(failures)} file(s) could not be synced to Google Drive. "
+            f"First failure: {failures[0][0]} -> {failures[0][1]}"
+        )
+        print(
+            "       The Drive mount may be read-only (expired auth or full quota). "
+            "Re-run: from google.colab import drive; drive.mount('/content/drive', force_remount=True), then sync again."
+        )
     return synced
