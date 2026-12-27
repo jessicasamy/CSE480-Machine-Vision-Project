@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -28,6 +29,53 @@ def _resolve_drive_project_dir(drive_project_dir: str | Path | None = None) -> P
         return Path(drive_project_dir)
     cfg = load_config()
     return Path(cfg["colab"]["drive_project_dir"])
+
+
+def check_dir_writable(directory: str | Path) -> tuple[bool, str]:
+    """Return ``(writable, error_message)`` by writing and deleting a tiny probe file."""
+    dir_path = Path(directory)
+    if not dir_path.parent.exists():
+        return False, f"parent directory does not exist: {dir_path.parent}"
+    probe = dir_path / f".write_probe_{os.getpid()}"
+    try:
+        dir_path.mkdir(parents=True, exist_ok=True)
+        probe.write_bytes(b"ok")
+        probe.unlink()
+        return True, ""
+    except OSError as exc:
+        return False, f"{type(exc).__name__}: {exc}"
+
+
+def select_writable_drive_project_dir(
+    primary_dir: str | Path,
+    fallback_dir: str | Path | None = None,
+) -> tuple[Path, str]:
+    """Use the configured Drive project folder if writable, else an owned fallback folder.
+
+    A Google Drive folder shared from another account with Viewer permission raises
+    ``OSError: [Errno 30] Read-only file system`` even though ``MyDrive`` is writable.
+    When ``fallback_dir`` is provided, artifacts are stored there instead of failing.
+    """
+    primary = Path(primary_dir)
+    ok, reason = check_dir_writable(primary)
+    if ok:
+        print(f"Google Drive artifact folder is writable: {primary}")
+        return primary, "primary"
+    print(f"[WARN] Google Drive project folder is not writable: {primary} ({reason}).")
+    if fallback_dir is None:
+        raise PermissionError(f"Google Drive folder is not writable: {primary} ({reason})")
+    fallback = Path(fallback_dir)
+    fallback_ok, fallback_reason = check_dir_writable(fallback)
+    if not fallback_ok:
+        raise PermissionError(
+            f"Neither Drive folder is writable: {primary} ({reason}); "
+            f"{fallback} ({fallback_reason}). Ask the owner for Editor access or remount Drive."
+        )
+    print(
+        "[WARN] The shared project folder is probably shared with you as Viewer. "
+        f"Using your own writable Drive folder instead: {fallback}"
+    )
+    return fallback, "fallback"
 
 
 def setup_colab_workspace(
@@ -75,11 +123,17 @@ def setup_colab_workspace(
             "results/figures",
             "checkpoints",
         ):
-            (drive_root / rel).mkdir(parents=True, exist_ok=True)
+            try:
+                (drive_root / rel).mkdir(parents=True, exist_ok=True)
+            except OSError as exc:
+                print(f"[WARN] Could not create Drive folder {drive_root / rel}: {exc}")
 
         for name in symlink_dirs:
             target = drive_root / name
-            target.mkdir(parents=True, exist_ok=True)
+            try:
+                target.mkdir(parents=True, exist_ok=True)
+            except OSError as exc:
+                print(f"[WARN] Could not create Drive folder {target}: {exc}")
             link_path = repo_root / name
             if not link_path.exists() and not link_path.is_symlink():
                 link_path.symlink_to(target, target_is_directory=True)
