@@ -1,0 +1,36 @@
+{
+  "n_test_images": 3669,
+  "merge_border_into_pet": false,
+  "mrcnn_conf_threshold": 0.8,
+  "unet_infer_ms_per_image_batch4": 2.148,
+  "mrcnn_infer_ms_per_image_batch4": 60.256,
+  "mrcnn_win_rate_native_pct": 76.18,
+  "mrcnn_win_rate_256_pct": 75.5,
+  "summaries": {
+    "unet_256": {
+      "global_pet_iou": 0.8597080442488673,
+      "mean_per_image_pet_iou": 0.8434423328075378,
+      "median_per_image_pet_iou": 0.8749430783242259
+    },
+    "mrcnn_256_nn": {
+      "global_pet_iou": 0.8921827417259475,
+      "mean_per_image_pet_iou": 0.8832281127937018,
+      "median_per_image_pet_iou": 0.9038082731451084
+    },
+    "mrcnn_native": {
+      "global_pet_iou": 0.8885366184079905,
+      "mean_per_image_pet_iou": 0.8834175545912812,
+      "median_per_image_pet_iou": 0.9039304447797658
+    },
+    "unet_native_bilinear": {
+      "global_pet_iou": 0.8570262182903641,
+      "mean_per_image_pet_iou": 0.8435949649127509,
+      "median_per_image_pet_iou": 0.8748193098710481
+    },
+    "unet_native_nn": {
+      "global_pet_iou": 0.8567151105925103,
+      "mean_per_image_pet_iou": 0.8432288748635884,
+      "median_per_image_pet_iou": 0.8746576445948123
+    }
+  }
+}

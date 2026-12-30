@@ -1,0 +1,6 @@
+model,eval_resolution,mask_alignment,n_test_images,global_pet_iou,mean_per_image_pet_iou,median_per_image_pet_iou,win_rate_pct,inference_ms_per_image,params
+U-Net ResNet-18 (Semantic),256x256 (NN GT),native 256x256 pred,3669,0.8597,0.8434,0.8749,24.5,2.15,12458563
+Mask R-CNN ResNet50-FPN v2 (Instance->Pet),256x256 (NN GT),native pred downsampled (NN),3669,0.8922,0.8832,0.9038,75.5,60.26,45880411
+U-Net ResNet-18 (Semantic),"Native (H, W) GT",bilinear logit upsample,3669,0.857,0.8436,0.8748,23.82,2.15,12458563
+U-Net ResNet-18 (Semantic),"Native (H, W) GT",NN mask upsample,3669,0.8567,0.8432,0.8747,23.17,2.15,12458563
+Mask R-CNN ResNet50-FPN v2 (Instance->Pet),"Native (H, W) GT",native pred (conf>=0.60),3669,0.8885,0.8834,0.9039,76.18,60.26,45880411

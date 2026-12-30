@@ -1,0 +1,115 @@
+{
+  "seed": 42,
+  "hardware": {
+    "in_colab": true,
+    "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python_version": "3.13.18",
+    "cpu": "x86_64",
+    "cores_physical": 1,
+    "cores_logical": 2,
+    "ram_gb": 12.67,
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gb": 14.56,
+    "libraries": {
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.6.1",
+      "scikit-image": "0.25.2",
+      "opencv-python": "5.1.0.95",
+      "Pillow": "13.0.0",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "timm": "1.0.32",
+      "mrmr-selection": "0.2.8",
+      "segmentation-models-pytorch": "0.6.0",
+      "torchmetrics": "1.9.0",
+      "pycocotools": "2.0.11"
+    }
+  },
+  "shared_protocol": {
+    "num_classes": 37,
+    "image_size": 224,
+    "epochs": 10,
+    "batch_size": 32,
+    "label_smoothing": 0.1,
+    "dropout": 0.1,
+    "patience": 3,
+    "min_delta": 0.0,
+    "num_workers": 2,
+    "amp": true,
+    "optimizer": "AdamW",
+    "loss": "CrossEntropyLoss(label_smoothing=0.1)",
+    "early_stopping": "VAL accuracy, patience=3 epochs, restore best VAL checkpoint"
+  },
+  "comparison_search_space": {
+    "lr": {
+      "type": "log_uniform",
+      "low": 1e-05,
+      "high": 0.001
+    },
+    "weight_decay": {
+      "type": "log_uniform",
+      "low": 1e-05,
+      "high": 0.01
+    },
+    "warmup_epochs": {
+      "type": "choice",
+      "values": [
+        0,
+        1
+      ]
+    }
+  },
+  "random_search_space": {
+    "lr": {
+      "type": "log_uniform",
+      "low": 1e-05,
+      "high": 0.003
+    },
+    "weight_decay": {
+      "type": "log_uniform",
+      "low": 1e-06,
+      "high": 0.01
+    },
+    "dropout": {
+      "type": "uniform",
+      "low": 0.0,
+      "high": 0.5
+    },
+    "label_smoothing": {
+      "type": "uniform",
+      "low": 0.0,
+      "high": 0.15
+    },
+    "aug_strength": {
+      "type": "choice",
+      "values": [
+        "mild",
+        "moderate",
+        "strong"
+      ]
+    },
+    "freeze_mode": {
+      "type": "choice",
+      "values": [
+        "head_only",
+        "partial",
+        "full"
+      ]
+    },
+    "warmup_epochs": {
+      "type": "choice",
+      "values": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "trials_per_model": 8,
+  "random_search_trials": 20,
+  "best_model": "convnext_tiny",
+  "chosen_tuning_trial": "tune_convnext_tiny_r12"
+}

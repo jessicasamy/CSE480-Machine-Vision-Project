@@ -1,0 +1,17 @@
+label,inference_ms_per_image,accuracy_pct,milestone
+colour,16.73192,5.42,M1 K-NN
+lbp,0.9709099999999999,8.75,M1 K-NN
+glcm,1.4186,4.99,M1 K-NN
+hog,1.79,9.16,M1 K-NN
+pooled_hog,1.44071,6.68,M1 K-NN
+handcrafted_all,20.43223,11.28,M1 K-NN
+backbone,4.242699999999999,90.0,M1 K-NN
+bovw,28.157519999999998,9.38,M1 K-NN
+ALL,52.649969999999996,88.39,M1 K-NN
+mRMR k=20,52.544059999999995,78.74,M1 K-NN
+mRMR k=50,52.580549999999995,87.0,M1 K-NN
+mRMR k=100,52.531229999999994,88.09,M1 K-NN
+ResNet-50,1.77,92.78,M2 fine-tuned
+Swin-Tiny,2.458,92.7,M2 fine-tuned
+ConvNeXt-Tiny,1.814,93.10000000000001,M2 fine-tuned
+ConvNeXt-Tiny (tuned),1.827,93.32000000000001,M2 tuned (Table 2.4)
