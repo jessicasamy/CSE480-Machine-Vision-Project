@@ -1,0 +1,70 @@
+{
+  "model": "U-Net ResNet18",
+  "parameters": 12458563,
+  "trainable_parameters": 12458563,
+  "checkpoint_bytes": 49934775,
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "pytorch": "2.14.1+cu130",
+  "selected": {
+    "trial": 1,
+    "learning_rate": 0.0003,
+    "selected_epoch": 5,
+    "training_seconds": 139.1557839190002,
+    "mean_iou": 0.7773196586997472,
+    "pet_iou": 0.8652313204249156,
+    "background_iou": 0.9315261619523428,
+    "border_iou": 0.5352014937219832,
+    "pixel_accuracy": 0.9255338959071947,
+    "inference_ms_per_image": 1.7144155760867055
+  },
+  "validation": {
+    "loss": 0.1955098270074181,
+    "inference_ms_per_image": 1.8516082608691111,
+    "mean_iou": 0.7773196586997472,
+    "pet_iou": 0.8652313204249156,
+    "background_iou": 0.9315261619523428,
+    "border_iou": 0.5352014937219832,
+    "pixel_accuracy": 0.9255338959071947
+  },
+  "test": {
+    "loss": 0.21451006185199428,
+    "inference_ms_per_image": 2.3171556830202307,
+    "mean_iou": 0.7763559496206937,
+    "pet_iou": 0.8597083621235658,
+    "background_iou": 0.9221251302337431,
+    "border_iou": 0.5472343565047718,
+    "pixel_accuracy": 0.9209132596107165
+  },
+  "trial_results": [
+    {
+      "trial": 1,
+      "learning_rate": 0.0003,
+      "selected_epoch": 5,
+      "training_seconds": 139.1557839190002,
+      "mean_iou": 0.7773196586997472,
+      "pet_iou": 0.8652313204249156,
+      "background_iou": 0.9315261619523428,
+      "border_iou": 0.5352014937219832,
+      "pixel_accuracy": 0.9255338959071947,
+      "inference_ms_per_image": 1.7144155760867055
+    },
+    {
+      "trial": 2,
+      "learning_rate": 0.001,
+      "selected_epoch": 5,
+      "training_seconds": 135.1887632359999,
+      "mean_iou": 0.7422040435313543,
+      "pet_iou": 0.8174847079146701,
+      "background_iou": 0.9044157079466955,
+      "border_iou": 0.5047117147326975,
+      "pixel_accuracy": 0.9045192055080248,
+      "inference_ms_per_image": 2.0922813885874185
+    }
+  ],
+  "split_sizes": {
+    "train": 2944,
+    "val": 736,
+    "test": 3669
+  }
+}

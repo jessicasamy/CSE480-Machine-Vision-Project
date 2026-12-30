@@ -1,0 +1,26 @@
+[
+  {
+    "trial": 1,
+    "learning_rate": 0.0003,
+    "selected_epoch": 5,
+    "training_seconds": 139.1557839190002,
+    "mean_iou": 0.7773196586997472,
+    "pet_iou": 0.8652313204249156,
+    "background_iou": 0.9315261619523428,
+    "border_iou": 0.5352014937219832,
+    "pixel_accuracy": 0.9255338959071947,
+    "inference_ms_per_image": 1.7144155760867055
+  },
+  {
+    "trial": 2,
+    "learning_rate": 0.001,
+    "selected_epoch": 5,
+    "training_seconds": 135.1887632359999,
+    "mean_iou": 0.7422040435313543,
+    "pet_iou": 0.8174847079146701,
+    "background_iou": 0.9044157079466955,
+    "border_iou": 0.5047117147326975,
+    "pixel_accuracy": 0.9045192055080248,
+    "inference_ms_per_image": 2.0922813885874185
+  }
+]

@@ -1,0 +1,12 @@
+Semantic segmentation — David Ehab Fawzy
+Model: ResNet-18 U-Net; ImageNet pretrained encoder, all layers fine-tuned; new decoder. Input 3×256×256; output 3×256×256.
+Parameters: 12,458,563. Checkpoint: 49.9 MB.
+TRAIN/VAL/TEST: 2944/736/3669 (team indices, verified hashes and label order); seed 42; Tesla T4.
+AdamW; batch 16; pixel-wise cross-entropy; synchronized horizontal flip on TRAIN; nearest-neighbour mask resize.
+Learning rates tried: [0.0003, 0.001]; five epochs each, best epoch selected by VAL mean IoU.
+Chosen: LR 0.0003, epoch 5. Training time 139.2 s.
+VAL mIoU 0.7773; pet/background/border IoU 0.8652/0.9315/0.5352; pixel acc 0.9255.
+TEST mIoU 0.7764; pet/background/border IoU 0.8597/0.9221/0.5472; pixel acc 0.9209.
+Inference timing: 2.32 ms/image, batched GPU forward + argmax; excludes I/O.
+Border evaluated separately; pet masks exclude border. Instance comparison pending teammate predictions.
+Limitations: fixed resolution and short training budget; boundary pixels can be difficult to distinguish.
