@@ -1,0 +1,23 @@
+{
+  "model": "Mask R-CNN ResNet50-FPN v2 (COCO pretrained, 2 classes)",
+  "merge_border_into_pet": false,
+  "lr": 0.005,
+  "epochs_trained": 6,
+  "best_epoch_val": 6,
+  "settings_note": "1 LR setting (lr=0.005, 6 epochs); best epoch chosen on VAL by segm AP50:95; conf_threshold=0.60 tuned on VAL",
+  "chosen_conf_threshold": 0.6,
+  "n_test_images": 3669,
+  "test_eval_sec": 238.8,
+  "ms_per_image": 65.09,
+  "train_time_sec": 2514.5,
+  "global_pet_iou": 0.8868,
+  "mean_per_image_pet_iou": 0.882,
+  "bbox_AP50": 0.9888,
+  "bbox_AP50_95": 0.8699,
+  "bbox_AP75": 0.9585,
+  "bbox_AR100": 0.9067,
+  "segm_AP50": 0.9876,
+  "segm_AP50_95": 0.7781,
+  "segm_AP75": 0.9349,
+  "segm_AR100": 0.8216
+}

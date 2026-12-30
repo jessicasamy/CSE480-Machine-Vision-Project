@@ -1,0 +1,16 @@
+model,true_breed,predicted_breed,count,true_class_total,error_rate_pct
+ResNet-50,American Pit Bull Terrier,Staffordshire Bull Terrier,27,100,27.00
+ResNet-50,Ragdoll,Birman,17,100,17.00
+ResNet-50,American Pit Bull Terrier,American Bulldog,13,100,13.00
+ResNet-50,Staffordshire Bull Terrier,American Bulldog,13,89,14.61
+ResNet-50,Bengal,Egyptian Mau,8,100,8.00
+Swin-Tiny,American Pit Bull Terrier,Staffordshire Bull Terrier,33,100,33.00
+Swin-Tiny,Ragdoll,Birman,21,100,21.00
+Swin-Tiny,American Pit Bull Terrier,American Bulldog,20,100,20.00
+Swin-Tiny,Staffordshire Bull Terrier,American Bulldog,12,89,13.48
+Swin-Tiny,Birman,Ragdoll,10,100,10.00
+ConvNeXt-Tiny,American Pit Bull Terrier,Staffordshire Bull Terrier,23,100,23.00
+ConvNeXt-Tiny,American Pit Bull Terrier,American Bulldog,20,100,20.00
+ConvNeXt-Tiny,Ragdoll,Birman,19,100,19.00
+ConvNeXt-Tiny,Staffordshire Bull Terrier,American Bulldog,18,89,20.22
+ConvNeXt-Tiny,Birman,Siamese,11,100,11.00

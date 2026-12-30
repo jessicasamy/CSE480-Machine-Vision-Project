@@ -1,0 +1,5 @@
+model,family,total_params,trainable_params,model_size_mb,train_time_sec,inference_ms_per_image,val_accuracy,val_macro_f1,test_accuracy,test_macro_f1,chosen_trial,chosen_settings
+ResNet-50,CNN,23583845,22138917,90.17,123.5,1.770,0.9552,0.9558,0.9278,0.9264,resnet50_t08,"lr=6.67e-05, wd=6.78e-05, warmup=0"
+Swin-Tiny,Transformer,27547807,14213845,105.31,133.9,2.458,0.9524,0.9529,0.9270,0.9243,swin_t_t01,"lr=0.000385, wd=1.51e-05, warmup=1"
+ConvNeXt-Tiny,Modern CNN,27848581,26317861,106.23,105.2,1.814,0.9620,0.9623,0.9310,0.9295,convnext_tiny_t08,"lr=0.000222, wd=2.77e-05, warmup=0"
+"M1 K-NN (frozen Swin-Tiny, K=15 cosine)",K-NN (Milestone 1),0,0,8.62,0.0,4.243,0.9280,0.9270,0.9000,0.8975,"K=15, cosine","1-NN TEST acc=87.44%; stored TRAIN support set"

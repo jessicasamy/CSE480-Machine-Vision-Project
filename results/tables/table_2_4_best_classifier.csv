@@ -1,0 +1,2 @@
+model,model_key,chosen_trial,lr,weight_decay,dropout,label_smoothing,aug_strength,freeze_mode,warmup_epochs,val_accuracy,val_macro_f1,test_accuracy,test_macro_f1,total_params,trainable_params,model_size_mb,train_time_sec,inference_ms_per_image,epochs_run,best_epoch
+ConvNeXt-Tiny,convnext_tiny,tune_convnext_tiny_r12,0.000053,0.000003,0.3464,0.0817,mild,full,1,0.9633,0.9641,0.9332,0.9316,27848581,27848581,106.23,175.3,1.827,10,7

@@ -1,0 +1,17 @@
+﻿{
+    "model":  "U-Net ResNet18",
+    "resolution":  "256x256 (nearest-neighbour mask resize)",
+    "border_policy":  "border (class 3) evaluated separately; pet mask is trimap == 1",
+    "n_test_images":  3669,
+    "global_pet_iou":  0.859708,
+    "pet_iou":  0.859708,
+    "mean_per_image_pet_iou":  0.843442,
+    "mean_iou":  0.776356,
+    "background_iou":  0.922125,
+    "border_iou":  0.547234,
+    "pixel_accuracy":  0.920913,
+    "inference_ms_per_image":  2.3172,
+    "training_seconds":  139.16,
+    "parameters":  12458563,
+    "checkpoint_bytes":  49934775
+}

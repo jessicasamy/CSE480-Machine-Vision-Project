@@ -40,7 +40,7 @@ This repository implements the two-milestone **Oxford-IIIT Pet** computer vision
 - Never paste or commit GitHub tokens directly inside notebook cells.
 - Alternatively, upload a copy of the repo folder to Google Drive at `/content/drive/MyDrive/CSE480_Pet_Project`.
 
-### Planned Notebook Roadmap
+### Completed & Active Notebook Roadmap
 
 | Notebook | Milestone | Purpose |
 | :--- | :--- | :--- |
@@ -50,9 +50,10 @@ This repository implements the two-milestone **Oxford-IIIT Pet** computer vision
 | `03_m1_feature_extraction.ipynb` | M1 (Steps 5–8) | Handcrafted tuning/vis, frozen Swin-Tiny backbone, SIFT BoVW, `.npy` matrices & `feature_dictionary.json` |
 | `04_m1_knn_mrmr_and_costs.ipynb` | M1 (Steps 9–12) | NumPy 1-NN/K-NN grid search, `mrmr_selection`, 37×37 confusion matrices, and Tables 1.2–1.5 |
 | `05_m1_demo_reproduce.ipynb` | M1 (Step 13) | Fast demo notebook reproducing Tables 1.2 & 1.3 in seconds + live oral-exam playground |
-| `06_m2_classifiers_and_tuning.ipynb` | M2 | Fine-tune 3 pretrained classifiers (≤ 8 trials each) + random search on winner (≤ 30 trials) |
-| `07_m2_semantic_segmentation.ipynb` | M2 | Train encoder-decoder model for 3-class trimap segmentation (`256×256`, nearest-neighbour masks) |
-| `08_m2_instance_segmentation.ipynb` | M2 | Fine-tune COCO Mask R-CNN & compare pet-class IoU against semantic segmentation |
+| `06_m2_mask_rcnn_instance_segmentation.ipynb` | M2 (Table 2.3) | Fine-tune COCO Mask R-CNN (`ResNet50-FPN v2`, `2` classes) for instance segmentation |
+| `07_m2_classifiers_and_tuning.ipynb` | M2 (Tables 2.1 & 2.4) | Fine-tune 3 pretrained classifiers (≤ 8 trials each) + 20-trial random search on winner |
+| `08_m2_semantic_segmentation.ipynb` | M2 (Table 2.2) | Train ResNet-18 U-Net for 3-class trimap segmentation (`256×256`, nearest-neighbour masks) |
+| `09_m2_segmentation_comparison_and_sync.ipynb` | M2 Comparison & Sync | Side-by-side dual-resolution Pet-IoU comparison (Mask R-CNN vs. U-Net) + Drive-to-Git artifact sync |
 
 ---
 

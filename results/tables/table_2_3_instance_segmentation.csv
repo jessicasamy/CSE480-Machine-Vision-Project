@@ -1,0 +1,5 @@
+split,task,lr,epochs_trained,best_epoch_val,AP50,AP50_95,AP75,AR100,inference_ms_per_image,train_time_sec,settings_note
+VAL,Bounding Box (bbox),0.005,6,6,0.9898,0.8584,0.9348,0.8969,,2514.5,"1 LR setting (0.005, 6 epochs); best epoch selected on VAL by segm AP50:95; conf_threshold=0.60 tuned on VAL"
+VAL,Instance Mask (segm),0.005,6,6,0.9997,0.7872,0.9486,0.8276,,2514.5,"1 LR setting (0.005, 6 epochs); best epoch selected on VAL by segm AP50:95; conf_threshold=0.60 tuned on VAL"
+TEST,Bounding Box (bbox),0.005,6,6,0.9888,0.8699,0.9585,0.9067,65.09,2514.5,"Single-pass TEST evaluation at best VAL checkpoint (epoch 6); 1 LR setting (0.005)"
+TEST,Instance Mask (segm),0.005,6,6,0.9876,0.7781,0.9349,0.8216,65.09,2514.5,"Single-pass TEST evaluation at best VAL checkpoint (epoch 6); 1 LR setting (0.005)"
